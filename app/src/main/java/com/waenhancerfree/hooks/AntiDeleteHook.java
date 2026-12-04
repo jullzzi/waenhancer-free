@@ -1,7 +1,7 @@
 package com.waenchancerfree.hooks;
 
 import android.content.Context;
-import de.robv.android.xposed.XC_LoadPackage;
+import de.robv.android.xposed.callbacks.XC_LoadPackage;
 
 /**
  * Anti-borrado: evita que los mensajes desaparezcan cuando el remitente los borra.

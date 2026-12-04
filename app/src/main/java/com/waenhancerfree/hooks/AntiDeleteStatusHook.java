@@ -1,7 +1,7 @@
 package com.waenchancerfree.hooks;
 
 import android.content.Context;
-import de.robv.android.xposed.XC_LoadPackage;
+import de.robv.android.xposed.callbacks.XC_LoadPackage;
 
 /**
  * Anti-Delete Status: protege los estados de WhatsApp para que no se borren automaticamente.
