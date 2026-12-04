@@ -2,7 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.waenhancerfree">
 
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="org.lsposed.manager" />
+        <package android:name="io.github.lsposed.manager" />
+    </queries>
 
     <application
         android:allowBackup="false"
@@ -10,21 +15,35 @@
         android:icon="@drawable/ic_launcher"
         android:theme="@style/AppTheme">
 
-        <!-- Metadatos requeridos por LSPosed/Xposed -->
+        <!-- ==== Metadatos del modulo LSPosed (formato oficial) ==== -->
         <meta-data
             android:name="xposedmodule"
             android:value="true" />
         <meta-data
             android:name="xposedminversion"
-            android:value="80" />
+            android:value="93" />
         <meta-data
             android:name="xposeddescription"
-            android:value="WaEnhancer Free - Modulo LSPosed gratuito y ligero para WhatsApp. Anti-borrado, medios de vista unica, control de recibos, ocultar Meta AI y personalizacion de UI. Sin funciones de pago: todo gratis, sin limites." />
+            android:value="@string/xposed_description" />
+        <!-- Alcance: hace que WhatsApp aparezca disponible en LSPosed Manager -->
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/xposed_scope" />
+        <!-- Permite leer las preferencias del modulo desde el proceso de WhatsApp -->
+        <meta-data
+            android:name="xposedsharedprefs"
+            android:value="true" />
 
-        <!-- Activity de configuracion (proceso separado para evitar que se mate) -->
+        <!-- ==== Puente de preferencias app <-> proceso inyectado ==== -->
+        <provider
+            android:name=".PrefsProvider"
+            android:authorities="com.waenhancerfree.hookprovider"
+            android:exported="true"
+            android:enabled="true" />
+
+        <!-- ==== Pantalla principal con los interruptores ==== -->
         <activity
             android:name=".settings.SettingsActivity"
-            android:process=":waenhancer_ui"
             android:label="WaEnhancer Free"
             android:exported="true"
             android:launchMode="singleTop">
@@ -33,12 +52,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Servicio en primer plano para mantener el modulo activo -->
-        <service
-            android:name=".service.WaEnhancerForegroundService"
-            android:foregroundServiceType="dataSync"
-            android:exported="false" />
 
     </application>
 

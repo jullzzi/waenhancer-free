@@ -1,4 +1,4 @@
-package com.waenchancerfree;
+package com.waenhancerfree;
 
 import android.content.Context;
 import android.content.SharedPreferences;

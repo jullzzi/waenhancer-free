@@ -1,4 +1,4 @@
-package com.waenchancerfree.hooks;
+package com.waenhancerfree.hooks;
 
 import android.content.Context;
 import de.robv.android.xposed.callbacks.XC_LoadPackage;

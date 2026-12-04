@@ -1,31 +1,78 @@
-package com.waenchancerfree;
+package com.waenhancerfree;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Bundle;
+
+import de.robv.android.xposed.XSharedPreferences;
 
 /**
- * Utilidad para leer y guardar el estado de cada funcion (encendido/apagado).
- * Las preferencias se guardan en el almacenamiento privado del modulo
- * para que tanto la Activity como los hooks puedan leerlas.
+ * Acceso a los ajustes del modulo desde los dos mundos:
+ *
+ *  - Dentro de la app (com.waenhancerfree): lee/escribe SharedPreferences normales.
+ *  - Dentro de WhatsApp (proceso inyectado por LSPosed): NO puede abrir el archivo
+ *    de preferencias de otra app, asi que se usa el ContentProvider del modulo
+ *    (mismo patron que el WaEnhancer oficial) y, como respaldo, XSharedPreferences.
  */
-public class Prefs {
+public final class Prefs {
 
-    private static final String PREFS_NAME = "waenhancerfree_prefs";
+    /** Nombre del archivo de preferencias (debe coincidir con el del provider). */
+    public static final String PREFS_NAME = "waenhancerfree_prefs";
 
-    /**
-     * Guarda un booleano en las preferencias del modulo.
-     */
-    public static void putBoolean(Context context, String key, boolean value) {
-        SharedPreferences sp = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        sp.edit().putBoolean(key, value).apply();
+    /** Authority del puente de preferencias. */
+    public static final String AUTHORITY = "com.waenhancerfree.hookprovider";
+
+    private static final String SELF_PACKAGE = "com.waenhancerfree";
+
+    private Prefs() {
     }
 
-    /**
-     * Lee un booleano de las preferencias del modulo.
-     * Si no existe, devuelve el valor por defecto.
-     */
+    /** Guarda un ajuste (solo se usa desde la app). */
+    public static void putBoolean(Context context, String key, boolean value) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit().putBoolean(key, value).apply();
+    }
+
+    /** Lee un ajuste desde cualquier proceso. */
     public static boolean getBoolean(Context context, String key, boolean defaultValue) {
-        SharedPreferences sp = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        return sp.getBoolean(key, defaultValue);
+        if (context == null) {
+            return fromXSharedPreferences(key, defaultValue);
+        }
+
+        // Proceso de la propia app: acceso directo al archivo.
+        if (SELF_PACKAGE.equals(context.getPackageName())) {
+            return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    .getBoolean(key, defaultValue);
+        }
+
+        // Proceso inyectado (WhatsApp): preguntar al provider del modulo.
+        Bundle values = queryProvider(context);
+        if (values != null && values.containsKey(key)) {
+            return values.getBoolean(key, defaultValue);
+        }
+
+        // Respaldo: LSPosed permite leer las prefs si el modulo declara
+        // <meta-data name="xposedsharedprefs" value="true" />.
+        return fromXSharedPreferences(key, defaultValue);
+    }
+
+    private static Bundle queryProvider(Context context) {
+        try {
+            Uri uri = Uri.parse("content://" + AUTHORITY);
+            return context.getContentResolver().call(uri, "get_all", null, null);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static boolean fromXSharedPreferences(String key, boolean defaultValue) {
+        try {
+            XSharedPreferences prefs = new XSharedPreferences(SELF_PACKAGE, PREFS_NAME);
+            prefs.reload();
+            return prefs.getBoolean(key, defaultValue);
+        } catch (Throwable ignored) {
+            return defaultValue;
+        }
     }
 }

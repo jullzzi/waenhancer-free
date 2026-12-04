@@ -1,4 +1,4 @@
-package com.waenchancerfree.hooks;
+package com.waenhancerfree.hooks;
 
 import android.view.View;
 import de.robv.android.xposed.XC_MethodHook;

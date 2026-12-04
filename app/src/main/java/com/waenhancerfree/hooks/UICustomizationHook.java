@@ -1,4 +1,4 @@
-package com.waenchancerfree;
+package com.waenhancerfree;
 
 import de.robv.android.xposed.XposedBridge;
 import de.robv.android.xposed.XposedHelpers;
