@@ -11,6 +11,7 @@ import android.widget.Toast;
 /**
  * Actividad de configuracion de WaEnhancer Free.
  * Se abre desde el launcher del dispositivo.
+ * Sin dependencia de recursos XML para evitar crasheos.
  */
 public class SettingsActivity extends Activity {
 
@@ -21,25 +22,26 @@ public class SettingsActivity extends Activity {
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(32, 32, 32, 32);
+        layout.setBackgroundColor(0xFFFFFFFF);
 
         TextView title = new TextView(this);
         title.setText("WaEnhancer Free");
-        title.setTextSize(24);
+        title.setTextSize(26);
         title.setTextColor(0xFF00A884);
+        title.setPadding(0, 0, 0, 24);
         layout.addView(title);
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("Modulo LSPosed gratuito y ligero para WhatsApp\nTodas las funciones desbloqueadas - Sin funciones de pago");
+        subtitle.setText("Modulo LSPosed gratuito para WhatsApp");
         subtitle.setTextSize(14);
         subtitle.setTextColor(0xFF666666);
+        subtitle.setPadding(0, 0, 0, 16);
         layout.addView(subtitle);
 
-        // Separador
-        View divider = new View(this);
-        divider.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 2));
-        divider.setBackgroundColor(0xFFCCCCCC);
-        layout.addView(divider);
+        // Separador visual (espacio)
+        TextView spacer = new TextView(this);
+        spacer.setHeight(8);
+        layout.addView(spacer);
 
         // Lista de funciones
         String[] funciones = {
@@ -59,46 +61,46 @@ public class SettingsActivity extends Activity {
 
         for (String f : funciones) {
             TextView item = new TextView(this);
-            item.setText("✓ " + f);
-            item.setTextSize(16);
+            item.setText("" + f);
+            item.setTextSize(15);
             item.setTextColor(0xFF333333);
-            item.setPadding(0, 8, 0, 8);
+            item.setPadding(0, 6, 0, 6);
             layout.addView(item);
         }
 
-        // Separador
-        View divider2 = new View(this);
-        divider2.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 2));
-        divider2.setBackgroundColor(0xFFCCCCCC);
-        layout.addView(divider2);
+        // Espacio
+        TextView spacer2 = new TextView(this);
+        spacer2.setHeight(16);
+        layout.addView(spacer2);
 
         // Boton de instrucciones
         Button btnInfo = new Button(this);
         btnInfo.setText("Como activar en LSPosed");
+        btnInfo.setTextColor(0xFF00A884);
+        btnInfo.setPadding(16, 12, 16, 12);
+        btnInfo.setBackgroundColor(0xFFE0F7E8);
         btnInfo.setOnClickListener(v -> {
             Toast.makeText(this,
                 "1. Abre LSPosed Manager\n" +
-                "2. Activa 'WaEnhancer Free'\n" +
+                "2. Ve a Modulos y activa 'WaEnhancer Free'\n" +
                 "3. En alcance, marca WhatsApp y WhatsApp Business\n" +
-                "4. Reinicia los procesos",
+                "4. Reinicia los procesos y abre WhatsApp",
                 Toast.LENGTH_LONG).show();
         });
-        btnInfo.setPadding(16, 12, 16, 12);
         layout.addView(btnInfo);
 
         // Boton de creditos
         Button btnCreditos = new Button(this);
         btnCreditos.setText("Informacion");
+        btnCreditos.setPadding(16, 12, 16, 12);
         btnCreditos.setOnClickListener(v -> {
             Toast.makeText(this,
                 "WaEnhancer Free v2.0.4\n" +
                 "Modulo LSPosed gratuito y ligero\n" +
                 "Sin funciones de pago\n" +
-                "Codigo fuente: github.com/jullzzi/waenhancer-free",
+                "github.com/jullzzi/waenhancer-free",
                 Toast.LENGTH_LONG).show();
         });
-        btnCreditos.setPadding(16, 12, 16, 12);
         layout.addView(btnCreditos);
 
         setContentView(layout);
