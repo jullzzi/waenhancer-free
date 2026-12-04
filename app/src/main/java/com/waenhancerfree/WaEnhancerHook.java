@@ -29,6 +29,9 @@ public class WaEnhancerHook implements IXposedHookLoadPackage {
         // Obtener contexto del modulo para leer preferencias
         Context appCtx = getModuleContext(lpparam);
 
+        // Dejar constancia en el provider de que el hook esta vivo en este proceso
+        Prefs.reportLoaded(appCtx, pkg);
+
         // --- Privacidad ---
         if (Prefs.getBoolean(appCtx, "pref_antidelete", true)) {
             new AntiDeleteHook().install(lpparam, appCtx);

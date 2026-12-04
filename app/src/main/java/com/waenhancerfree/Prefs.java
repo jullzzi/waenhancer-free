@@ -34,6 +34,44 @@ public final class Prefs {
                 .edit().putBoolean(key, value).apply();
     }
 
+    public static void putLong(Context context, String key, long value) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit().putLong(key, value).apply();
+    }
+
+    public static long getLong(Context context, String key, long defaultValue) {
+        if (context == null) {
+            return defaultValue;
+        }
+        if (SELF_PACKAGE.equals(context.getPackageName())) {
+            return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    .getLong(key, defaultValue);
+        }
+        Bundle values = queryProvider(context);
+        if (values != null && values.containsKey(key)) {
+            return values.getLong(key, defaultValue);
+        }
+        return defaultValue;
+    }
+
+    /**
+     * Avisa al provider de que el hook se ha cargado en el proceso de WhatsApp.
+     * Permite que la app muestre un estado real ("activo en WhatsApp").
+     */
+    public static void reportLoaded(Context context, String targetPackage) {
+        if (context == null || SELF_PACKAGE.equals(context.getPackageName())) {
+            return;
+        }
+        try {
+            Bundle extras = new Bundle();
+            extras.putString("package", targetPackage);
+            context.getContentResolver().call(Uri.parse("content://" + AUTHORITY),
+                    "report_loaded", targetPackage, extras);
+        } catch (Throwable ignored) {
+            // El estado es informativo: nunca debe romper el hook.
+        }
+    }
+
     /** Lee un ajuste desde cualquier proceso. */
     public static boolean getBoolean(Context context, String key, boolean defaultValue) {
         if (context == null) {

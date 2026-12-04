@@ -70,6 +70,17 @@ public class PrefsProvider extends ContentProvider {
             return result;
         }
 
+        if ("report_loaded".equals(method)) {
+            // El hook acaba de cargarse dentro de WhatsApp: dejar constancia.
+            sp.edit()
+                    .putLong("last_hook_load", System.currentTimeMillis())
+                    .putString("last_hook_package", arg != null ? arg : "")
+                    .apply();
+            Bundle result = new Bundle();
+            result.putBoolean("ok", true);
+            return result;
+        }
+
         if (METHOD_SET.equals(method) && extras != null && arg != null) {
             SharedPreferences.Editor editor = sp.edit();
             if (extras.containsKey("value")) {

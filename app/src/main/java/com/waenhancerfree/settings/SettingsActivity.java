@@ -68,12 +68,15 @@ public class SettingsActivity extends Activity {
 
         String estado;
         int color;
-        if (isLsposedInstalled()) {
-            estado = "LSPosed detectado. Activa el modulo y marca WhatsApp en el alcance.";
+        long lastLoad = Prefs.getLong(this, "last_hook_load", 0L);
+        if (lastLoad > 0L) {
+            estado = "Hook activo en WhatsApp. Ultima carga: " + formatTime(lastLoad);
             color = COLOR_ACCENT;
         } else {
-            estado = "No se detecto LSPosed Manager. Instala LSPosed para usar el modulo.";
-            color = 0xFFF15C6D;
+            estado = "Aun no se ha cargado en WhatsApp.\n"
+                    + "Activa el modulo en LSPosed/Vector, marca WhatsApp en el alcance "
+                    + "y reinicia WhatsApp.";
+            color = 0xFFF0B429;
         }
         TextView status = new TextView(this);
         status.setText(estado);
@@ -232,6 +235,15 @@ public class SettingsActivity extends Activity {
             }
         }
         return false;
+    }
+
+    private String formatTime(long millis) {
+        try {
+            return android.text.format.DateFormat.getTimeFormat(this)
+                    .format(new java.util.Date(millis));
+        } catch (Throwable ignored) {
+            return "hace un momento";
+        }
     }
 
     @Override

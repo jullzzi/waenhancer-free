@@ -1,0 +1,14 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+// Este modulo SOLO existe para compilar contra la API de Xposed.
+// app lo consume con compileOnly, por lo que estas clases NO se empaquetan
+// en el APK: en ejecucion las provee LSPosed desde el boot classpath.
+// (Empaquetarlas hace que LSPosed rechace el modulo con
+//  "The Xposed API classes are compiled into the module's APK".)

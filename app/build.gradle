@@ -32,5 +32,7 @@ android {
 }
 
 dependencies {
-    // No se necesita dependencia externa: los stubs en /stubs proveen las clases Xposed para compilación
+    // API de Xposed solo para compilar: NO se empaqueta en el APK.
+    // LSPosed la inyecta en tiempo de ejecucion.
+    compileOnly project(':xposed-api')
 }
