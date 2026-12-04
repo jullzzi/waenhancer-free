@@ -74,12 +74,8 @@ public final class Prefs {
 
     /** Lee un ajuste desde cualquier proceso. */
     public static boolean getBoolean(Context context, String key, boolean defaultValue) {
-        if (context == null) {
-            return fromXSharedPreferences(key, defaultValue);
-        }
-
         // Proceso de la propia app: acceso directo al archivo.
-        if (SELF_PACKAGE.equals(context.getPackageName())) {
+        if (context != null && SELF_PACKAGE.equals(context.getPackageName())) {
             return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                     .getBoolean(key, defaultValue);
         }
