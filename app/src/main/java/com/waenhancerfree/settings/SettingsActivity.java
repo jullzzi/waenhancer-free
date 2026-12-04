@@ -7,9 +7,8 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -20,17 +19,19 @@ import com.waenchancerfree.service.WaEnhancerForegroundService;
 
 /**
  * Actividad de configuracion de WaEnhancer Free.
- * Se mantiene abierta con un hilo de servicio en primer plano.
- * Interfaz tipo lista de funciones (estilo waEnhancer), sin depender de recursos XML.
+ * Usa una View personalizada que se repinta constantemente para mantener
+ * el hilo de UI activo y que la actividad no se cierre.
  */
 public class SettingsActivity extends Activity {
 
     private boolean running = true;
-    private Handler uiHandler = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Mantener pantalla encendida
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         // Iniciar servicio en primer plano para mantener el proceso vivo
         Intent serviceIntent = new Intent(this, WaEnhancerForegroundService.class);
