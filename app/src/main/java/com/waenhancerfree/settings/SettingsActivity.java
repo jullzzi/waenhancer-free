@@ -6,11 +6,13 @@ import android.os.Handler;
 import android.os.Looper;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 /**
  * Actividad de configuracion de WaEnhancer Free.
+ * Interfaz tipo lista de funciones (estilo waEnhancer), sin depender de recursos XML.
  * Se mantiene abierta para que puedas verla claramente.
  */
 public class SettingsActivity extends Activity {
@@ -19,39 +21,49 @@ public class SettingsActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        ScrollView scroll = new ScrollView(this);
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(32, 32, 32, 32);
+        layout.setPadding(24, 24, 24, 24);
         layout.setBackgroundColor(0xFFFFFFFF);
 
+        // Título
         TextView title = new TextView(this);
         title.setText("WaEnhancer Free");
-        title.setTextSize(28);
+        title.setTextSize(24);
         title.setTextColor(0xFF00A884);
-        title.setPadding(0, 0, 0, 16);
+        title.setPadding(0, 0, 0, 8);
         layout.addView(title);
 
         TextView subtitle = new TextView(this);
         subtitle.setText("Modulo LSPosed gratuito para WhatsApp");
-        subtitle.setTextSize(15);
+        subtitle.setTextSize(14);
         subtitle.setTextColor(0xFF666666);
-        subtitle.setPadding(0, 0, 0, 8);
+        subtitle.setPadding(0, 0, 0, 16);
         layout.addView(subtitle);
 
+        // Separador
+        TextView spacer = new TextView(this);
+        spacer.setHeight(16);
+        layout.addView(spacer);
+
+        // Estado
         TextView status = new TextView(this);
-        status.setText("ESTADO: ACTIVO");
-        status.setTextSize(16);
+        status.setText("ESTADO: MODULO ACTIVO");
+        status.setTextSize(15);
         status.setTextColor(0xFF00AA00);
-        status.setPadding(0, 0, 0, 24);
+        status.setPadding(0, 0, 0, 16);
         layout.addView(status);
 
+        // Texto informativo
         TextView info = new TextView(this);
-        info.setText("Todas las funciones estan activas por defecto.\nSin funciones de pago.\n\nConfigura el alcance en LSPosed Manager:");
-        info.setTextSize(14);
+        info.setText("Todas las funciones estan activas por defecto.\nSin funciones de pago, sin límites.\n\nConfigura el alcance en LSPosed Manager:");
+        info.setTextSize(13);
         info.setTextColor(0xFF333333);
-        info.setPadding(0, 0, 0, 24);
+        info.setPadding(0, 0, 0, 16);
         layout.addView(info);
 
+        // Lista de funciones (estilo waEnhancer)
         String[] funciones = {
             "Anti-borrado de mensajes y estados",
             "Control de recibos (ticks azules)",
@@ -74,10 +86,11 @@ public class SettingsActivity extends Activity {
             layout.addView(item);
         }
 
-        TextView spacer = new TextView(this);
-        spacer.setHeight(24);
-        layout.addView(spacer);
+        TextView spacer2 = new TextView(this);
+        spacer2.setHeight(24);
+        layout.addView(spacer2);
 
+        // Boton LSPosed
         Button btnLSPosed = new Button(this);
         btnLSPosed.setText("Como activar en LSPosed");
         btnLSPosed.setTextColor(0xFF00A884);
@@ -93,6 +106,7 @@ public class SettingsActivity extends Activity {
         });
         layout.addView(btnLSPosed);
 
+        // Boton informacion
         Button btnInfo = new Button(this);
         btnInfo.setText("Informacion");
         btnInfo.setPadding(16, 12, 16, 12);
@@ -106,15 +120,15 @@ public class SettingsActivity extends Activity {
         });
         layout.addView(btnInfo);
 
-        setContentView(layout);
+        scroll.addView(layout);
+        setContentView(scroll);
 
-        // Toast de bienvenida
-        Toast.makeText(this, "WaEnhancer Free - Abierto correctamente", Toast.LENGTH_LONG).show();
-
-        // Mantener la actividad viva (no se cierra sola)
+        // Mantener la actividad abierta
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            // No hacer nada, solo mantener la actividad abierta
-        }, 60000);
+            // No hacer nada, solo mantener viva
+        }, 120000);
+
+        Toast.makeText(this, "WaEnhancer Free - Abierto correctamente", Toast.LENGTH_LONG).show();
     }
 
     @Override
