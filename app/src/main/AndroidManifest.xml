@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.waenhancerfree">
 
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
     <application
         android:allowBackup="false"
         android:label="WaEnhancer Free"
@@ -19,7 +21,7 @@
             android:name="xposeddescription"
             android:value="WaEnhancer Free - Modulo LSPosed gratuito y ligero para WhatsApp. Anti-borrado, medios de vista unica, control de recibos, ocultar Meta AI y personalizacion de UI. Sin funciones de pago: todo gratis, sin limites." />
 
-        <!-- Activity de configuracion (se abre desde el launcher) -->
+        <!-- Activity de configuracion -->
         <activity
             android:name=".settings.SettingsActivity"
             android:label="WaEnhancer Free"
@@ -29,6 +31,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Servicio en primer plano para mantener el modulo activo -->
+        <service
+            android:name=".service.WaEnhancerForegroundService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
 
     </application>
 

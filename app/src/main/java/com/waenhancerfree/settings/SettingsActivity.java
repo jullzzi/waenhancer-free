@@ -1,6 +1,8 @@
 package com.waenchancerfree.settings;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -8,17 +10,26 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.waenchancerfree.service.WaEnhancerForegroundService;
+
 /**
  * Actividad de configuracion de WaEnhancer Free.
- * Se mantiene abierta con un hilo de fondo para que puedas verla claramente.
+ * Inicia un servicio en primer plano para mantener el proceso vivo.
+ * Interfaz tipo lista de funciones (estilo waEnhancer), sin depender de recursos XML.
  */
 public class SettingsActivity extends Activity {
-
-    private boolean running = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Iniciar servicio en primer plano para mantener el proceso vivo
+        Intent serviceIntent = new Intent(this, WaEnhancerForegroundService.class);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            startForegroundService(serviceIntent);
+        } else {
+            startService(serviceIntent);
+        }
 
         ScrollView scroll = new ScrollView(this);
         LinearLayout layout = new LinearLayout(this);
@@ -120,24 +131,7 @@ public class SettingsActivity extends Activity {
         scroll.addView(layout);
         setContentView(scroll);
 
-        // Hilo que mantiene la actividad viva
-        new Thread(() -> {
-            while (running) {
-                try {
-                    Thread.sleep(1000);
-                } catch (InterruptedException e) {
-                    break;
-                }
-            }
-        }).start();
-
         Toast.makeText(this, "WaEnhancer Free - Abierto correctamente", Toast.LENGTH_LONG).show();
-    }
-
-    @Override
-    protected void onDestroy() {
-        running = false;
-        super.onDestroy();
     }
 
     @Override
