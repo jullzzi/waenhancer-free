@@ -2,39 +2,23 @@ package com.waenchancerfree;
 
 import android.content.Context;
 import android.content.ContextWrapper;
+import de.robv.android.xposed.IXposedHookLoadPackage;
 import de.robv.android.xposed.XposedBridge;
 import de.robv.android.xposed.callbacks.XC_LoadPackage;
 import com.waenchancerfree.hooks.*;
 
 /**
  * Punto de entrada principal del modulo LSPosed.
+ * Implementa IXposedHookLoadPackage para que LSPosed lo llame al cargar cada paquete.
  * Lee las preferencias del usuario y solo instala los hooks que estén activados.
  * Sin funciones de pago: todo gratis, sin limites.
  */
-public class WaEnhancerHook {
+public class WaEnhancerHook implements IXposedHookLoadPackage {
 
     private static final String TAG = "WaEnhancerFree";
 
-    /**
-     * Obtiene un Context del modulo para leer sus propias preferencias.
-     * En un modulo Xposed no hay Activity fácilmente accesible, así que usamos
-     * createPackageContext con el nombre del paquete del modulo.
-     */
-    private static Context getModuleContext(XC_LoadPackage.LoadPackageParam lpparam) {
-        try {
-            return lpparam.classLoader.loadClass("android.app.ActivityThread")
-                    .getMethod("currentApplication")
-                    .invoke(null)
-                    .getClass()
-                    .getMethod("createPackageContext", String.class, int.class)
-                    .invoke(null, "com.waenhancerfree", Context.CONTEXT_IGNORE_SECURITY);
-        } catch (Throwable t) {
-            XposedBridge.log(TAG + ": no se pudo obtener contexto del modulo: " + t.getMessage());
-            return null;
-        }
-    }
-
-    public void install(XC_LoadPackage.LoadPackageParam lpparam, Context moduleCtx) {
+    @Override
+    public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable {
         String pkg = lpparam.packageName;
         if (!"com.whatsapp".equals(pkg) && !"com.whatsapp.w4b".equals(pkg)) {
             return;
@@ -42,98 +26,112 @@ public class WaEnhancerHook {
 
         XposedBridge.log(TAG + ": cargando hooks en " + pkg);
 
+        // Obtener contexto del modulo para leer preferencias
+        Context moduleCtx = getModuleContext(lpparam);
+
         // --- Privacidad ---
-        if (Prefs.getBoolean(moduleCtx, "pref_antidelete", true)) {
-            new AntiDeleteHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_antidelete", true)) {
+            new AntiDeleteHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": anti-borrado activado");
         }
-        if (Prefs.getBoolean(moduleCtx, "pref_antidelete_status", true)) {
-            new AntiDeleteStatusHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_antidelete_status", true)) {
+            new AntiDeleteStatusHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": anti-borrado estados activado");
         }
-        if (Prefs.getBoolean(moduleCtx, "pref_receipts", false)) {
-            new ReceiptControlHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_receipts", false)) {
+            new ReceiptControlHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": control recibos activado");
         }
-        if (Prefs.getBoolean(moduleCtx, "pref_ghost_mode", false)) {
-            new GhostModeHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_ghost_mode", false)) {
+            new GhostModeHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": Ghost Mode activado");
         }
-        if (Prefs.getBoolean(moduleCtx, "pref_freeze_last_seen", false)) {
-            new FreezeLastSeenHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_freeze_last_seen", false)) {
+            new FreezeLastSeenHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": congelar ultimo visto activado");
         }
-        if (Prefs.getBoolean(moduleCtx, "pref_delete_for_me_preserve", false)) {
-            new DeleteForMePreserveHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_delete_for_me_preserve", false)) {
+            new DeleteForMePreserveHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": conservar borrar para mi activado");
         }
-        if (Prefs.getBoolean(moduleCtx, "pref_hide_played", false)) {
-            new HidePlayedHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_hide_played", false)) {
+            new HidePlayedHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": ocultar reproducido activado");
         }
 
         // --- Medios de vista unica ---
-        if (Prefs.getBoolean(moduleCtx, "pref_viewonce", true)) {
-            new ViewOnceHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_viewonce", true)) {
+            new ViewOnceHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": vista unica ilimitada activado");
         }
-        if (Prefs.getBoolean(moduleCtx, "pref_download_viewonce", false)) {
-            new DownloadViewOnceHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_download_viewonce", false)) {
+            new DownloadViewOnceHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": descargar vista unica activado");
         }
 
         // --- Ticks azules ---
-        if (Prefs.getBoolean(moduleCtx, "pref_send_blue_tick", false)) {
-            new SendBlueTickHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_send_blue_tick", false)) {
+            new SendBlueTickHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": enviar tick azul activado");
         }
-        if (Prefs.getBoolean(moduleCtx, "pref_blue_tick_on_reply", false)) {
-            new BlueTickOnReplyHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_blue_tick_on_reply", false)) {
+            new BlueTickOnReplyHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": tick azul al responder activado");
         }
 
         // --- Meta AI ---
-        if (Prefs.getBoolean(moduleCtx, "pref_metaai", false)) {
-            new MetaAICleanupHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_metaai", false)) {
+            new MetaAICleanupHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": ocultar Meta AI activado");
         }
 
         // --- Interfaz ---
-        if (Prefs.getBoolean(moduleCtx, "pref_bubble_colors", false)) {
-            new BubbleColorsHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_bubble_colors", false)) {
+            new BubbleColorsHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": colores burbujas activado");
         }
-        if (Prefs.getBoolean(moduleCtx, "pref_remove_see_more", false)) {
-            new RemoveSeeMoreHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_remove_see_more", false)) {
+            new RemoveSeeMoreHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": quitar Ver mas activado");
         }
-        if (Prefs.getBoolean(moduleCtx, "pref_custom_timestamps", false)) {
-            new CustomTimestampsHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_custom_timestamps", false)) {
+            new CustomTimestampsHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": timestamps personalizados activado");
         }
-        if (Prefs.getBoolean(moduleCtx, "pref_online_dots", false)) {
-            new OnlineDotsHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_online_dots", false)) {
+            new OnlineDotsHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": puntos presencia activado");
         }
 
         // --- Llamadas ---
-        if (Prefs.getBoolean(moduleCtx, "pref_call_block", false)) {
-            new CallBlockHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_call_block", false)) {
+            new CallBlockHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": bloqueo llamadas activado");
         }
 
         // --- Copiar y pegar ---
-        if (Prefs.getBoolean(moduleCtx, "pref_remove_stamp", false)) {
-            new RemoveStampHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_remove_stamp", false)) {
+            new RemoveStampHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": quitar fecha al copiar activado");
         }
 
         // --- Proximidad ---
-        if (Prefs.getBoolean(moduleCtx, "pref_disable_proximity", false)) {
-            new DisableProximityHook().install(lpparam);
+        if (moduleCtx != null && Prefs.getBoolean(moduleCtx, "pref_disable_proximity", false)) {
+            new DisableProximityHook().install(lpparam, moduleCtx);
             XposedBridge.log(TAG + ": desactivar proximidad activado");
         }
 
         XposedBridge.log(TAG + ": hooks instalados en " + pkg);
+    }
+
+    /**
+     * Obtiene un Context del modulo para leer sus propias preferencias.
+     * Usa reflectivamente ActivityThread.currentApplication().createPackageContext().
+     */
+    private static Context getModuleContext(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable {
+        Class<?> activityThreadCls = lpparam.classLoader.loadClass("android.app.ActivityThread");
+        Object currentApp = activityThreadCls.getMethod("currentApplication").invoke(null);
+        Context context = (Context) currentApp;
+        return context.createPackageContext("com.waenhancerfree", Context.CONTEXT_IGNORE_SECURITY);
     }
 }
