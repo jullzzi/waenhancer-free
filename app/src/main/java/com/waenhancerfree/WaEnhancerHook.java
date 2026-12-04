@@ -29,8 +29,24 @@ public class WaEnhancerHook implements IXposedHookLoadPackage {
         // Obtener contexto del modulo para leer preferencias
         Context appCtx = getModuleContext(lpparam);
 
-        // Dejar constancia en el provider de que el hook esta vivo en este proceso
+        // Dejar constancia en el provider de que el hook esta vivo en este proceso.
+        // currentApplication() todavia es null aqui, asi que se reintenta en 3 s.
         Prefs.reportLoaded(appCtx, pkg);
+        try {
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(
+                    new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                Prefs.reportLoaded(getModuleContext(lpparam), lpparam.packageName);
+                            } catch (Throwable ignored) {
+                                // Informativo: nunca debe romper el hook.
+                            }
+                        }
+                    }, 3000L);
+        } catch (Throwable ignored) {
+            // Sin Looper disponible: se omite el estado informativo.
+        }
 
         // --- Privacidad ---
         if (Prefs.getBoolean(appCtx, "pref_antidelete", true)) {

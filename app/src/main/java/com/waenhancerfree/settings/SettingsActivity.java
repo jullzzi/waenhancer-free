@@ -195,7 +195,11 @@ public class SettingsActivity extends Activity {
         texts.addView(summaryView);
 
         Switch toggle = new Switch(this);
-        toggle.setChecked(Prefs.getBoolean(this, key, defValue));
+        boolean current = Prefs.getBoolean(this, key, defValue);
+        toggle.setChecked(current);
+        // Materializa el valor en disco al abrir la app, para que el hook
+        // siempre encuentre el archivo de preferencias (XSharedPreferences).
+        Prefs.putBoolean(this, key, current);
         toggle.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {

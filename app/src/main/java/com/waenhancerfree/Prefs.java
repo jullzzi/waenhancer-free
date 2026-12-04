@@ -84,33 +84,36 @@ public final class Prefs {
                     .getBoolean(key, defaultValue);
         }
 
-        // Proceso inyectado (WhatsApp): preguntar al provider del modulo.
+        // Proceso inyectado (WhatsApp): primero XSharedPreferences, que no
+        // necesita Context y es el mecanismo oficial de LSPosed.
+        try {
+            XSharedPreferences prefs = new XSharedPreferences(SELF_PACKAGE, PREFS_NAME);
+            prefs.reload();
+            if (prefs.contains(key)) {
+                return prefs.getBoolean(key, defaultValue);
+            }
+        } catch (Throwable ignored) {
+            // Se intenta el provider a continuacion.
+        }
+
+        // Respaldo: provider del modulo (por si XSharedPreferences no esta disponible).
         Bundle values = queryProvider(context);
         if (values != null && values.containsKey(key)) {
             return values.getBoolean(key, defaultValue);
         }
 
-        // Respaldo: LSPosed permite leer las prefs si el modulo declara
-        // <meta-data name="xposedsharedprefs" value="true" />.
-        return fromXSharedPreferences(key, defaultValue);
+        return defaultValue;
     }
 
     private static Bundle queryProvider(Context context) {
+        if (context == null) {
+            return null;
+        }
         try {
             Uri uri = Uri.parse("content://" + AUTHORITY);
             return context.getContentResolver().call(uri, "get_all", null, null);
         } catch (Throwable ignored) {
             return null;
-        }
-    }
-
-    private static boolean fromXSharedPreferences(String key, boolean defaultValue) {
-        try {
-            XSharedPreferences prefs = new XSharedPreferences(SELF_PACKAGE, PREFS_NAME);
-            prefs.reload();
-            return prefs.getBoolean(key, defaultValue);
-        } catch (Throwable ignored) {
-            return defaultValue;
         }
     }
 }
