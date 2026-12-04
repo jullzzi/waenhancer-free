@@ -9,8 +9,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.IBinder;
-import androidx.annotation.Nullable;
-import androidx.core.app.NotificationCompat;
 
 import com.waenchancerfree.settings.SettingsActivity;
 
@@ -23,7 +21,6 @@ public class WaEnhancerForegroundService extends Service {
     private static final int NOTIFICATION_ID = 1001;
     private static final String CHANNEL_ID = "waenhancerfree_foreground";
 
-    @Nullable
     @Override
     public IBinder onBind(Intent intent) {
         return null;
@@ -43,7 +40,7 @@ public class WaEnhancerForegroundService extends Service {
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 this, 0, intent, PendingIntent.FLAG_IMMUTABLE);
 
-        return new NotificationCompat.Builder(this, CHANNEL_ID)
+        return new Notification.Builder(this, CHANNEL_ID)
                 .setContentTitle("WaEnhancer Free")
                 .setContentText("Modulo LSPosed activo - funcionando en segundo plano")
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
