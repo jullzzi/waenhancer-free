@@ -21,11 +21,13 @@
             android:name="xposeddescription"
             android:value="WaEnhancer Free - Modulo LSPosed gratuito y ligero para WhatsApp. Anti-borrado, medios de vista unica, control de recibos, ocultar Meta AI y personalizacion de UI. Sin funciones de pago: todo gratis, sin limites." />
 
-        <!-- Activity de configuracion -->
+        <!-- Activity de configuracion (proceso separado para evitar que se mate) -->
         <activity
             android:name=".settings.SettingsActivity"
+            android:process=":waenhancer_ui"
             android:label="WaEnhancer Free"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
