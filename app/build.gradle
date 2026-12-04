@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.waenhancerfree'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.waenhancerfree"
+        minSdk 24
+        targetSdk 34
+        versionCode 20400
+        versionName "2.0.4"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // API de Xposed/LSPosed (solo para compilación, no se incluye en el APK)
+    compileOnly 'com.github.rovo89:XposedBridge:82'
+}

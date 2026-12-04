@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paquetes objetivo del módulo (WhatsApp y WhatsApp Business) -->
+    <string-array name="xposed_packages">
+        <item>com.whatsapp</item>
+        <item>com.whatsapp.w4b</item>
+    </string-array>
+</resources>

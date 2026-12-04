@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WaEnhancer Free</string>
+    <string name="xposed_description">
+        Modulo LSPosed gratuito y ligero para WhatsApp.
+        Anti-borrado, medios de vista unica, control de recibos, ocultar Meta AI,
+        colores de burbujas, Ghost Mode, descargar vista uno, bloqueo de llamadas
+        y mas. Sin funciones de pago: todo gratis, sin limites.
+    </string>
+    <string name="settings_title">Ajustes de WaEnhancer Free</string>
+
+    <!-- Privacidad -->
+    <string name="pref_category_privacy">Privacidad</string>
+    <string name="pref_antidelete">Anti-borrado de mensajes</string>
+    <string name="pref_antidelete_summary">Evita que los mensajes desaparezcan cuando el remitente los borra.</string>
+    <string name="pref_antidelete_status">Anti-borrado de estados</string>
+    <string name="pref_antidelete_status_summary">Protege los estados de WhatsApp para que no se borren automaticamente.</string>
+    <string name="pref_receipts">Control de recibos (ticks azules)</string>
+    <string name="pref_receipts_summary">Oculta los ticks azules y los recibos de entrega.</string>
+    <string name="pref_ghost_mode">Ghost Mode (ocultar en linea)</string>
+    <string name="pref_ghost_mode_summary">Oculta tu estado en linea y ultimo visto a los contactos.</string>
+    <string name="pref_freeze_last_seen">Congelar ultimo visto</string>
+    <string name="pref_freeze_last_seen_summary">Mantiene el ultimo visto en una fecha fija.</string>
+    <string name="pref_delete_for_me_preserve">Conservar copia al borrar para mi</string>
+    <string name="pref_delete_for_me_preserve_summary">Guarda una copia local antes de borrar un mensaje solo para ti.</string>
+    <string name="pref_hide_played">Ocultar recibos de reproducido</string>
+    <string name="pref_hide_played_summary">Oculta los recibos de notas de voz y medios de vista unica.</string>
+
+    <!-- Vista unica -->
+    <string name="pref_category_media">Medios de vista unica</string>
+    <string name="pref_viewonce">Medios de vista unica ilimitados</string>
+    <string name="pref_viewonce_summary">Permite ver medios de \"vista unica\" tantas veces como quieras.</string>
+    <string name="pref_download_viewonce">Descargar medios de vista unica</string>
+    <string name="pref_download_viewonce_summary">Agrega boton para descargar fotos y videos de vista unica.</string>
+
+    <!-- Ticks azules -->
+    <string name="pref_category_ticks">Ticks azules y recibos</string>
+    <string name="pref_send_blue_tick">Enviar tick azul a mensajes seleccionados</string>
+    <string name="pref_send_blue_tick_summary">Libera los ticks azules de mensajes cuyos recibos estaban retenidos.</string>
+    <string name="pref_blue_tick_on_reply">Tick azul al responder a un estado</string>
+    <string name="pref_blue_tick_on_reply_summary">Marca un estado como visto cuando le respondes.</string>
+
+    <!-- Meta AI -->
+    <string name="pref_category_ai">Meta AI</string>
+    <string name="pref_metaai">Ocultar Meta AI</string>
+    <string name="pref_metaai_summary">Elimina los iconos y botones de Meta AI (buscar, voz, generacion de imagenes).</string>
+
+    <!-- Interfaz -->
+    <string name="pref_category_ui">Interfaz y personalizacion</string>
+    <string name="pref_bubble_colors">Colores de burbujas personalizados</string>
+    <string name="pref_bubble_colors_summary">Colores separados para mensajes enviados y recibidos.</string>
+    <string name="pref_remove_see_more">Quitar Ver mas (mensajes largos completos)</string>
+    <string name="pref_remove_see_more_summary">Muestra los mensajes largos en su totalidad sin truncarlos.</string>
+    <string name="pref_custom_timestamps">Timestamps personalizados</string>
+    <string name="pref_custom_timestamps_summary">Personaliza el formato de las marcas de tiempo en los mensajes.</string>
+    <string name="pref_online_dots">Puntos de presencia en linea</string>
+    <string name="pref_online_dots_summary">Muestra puntos de estado en linea en la lista de chats.</string>
+    <string name="pref_remove_stamp">Quitar fecha y nombre al copiar mensajes</string>
+    <string name="pref_remove_stamp_summary">Elimina la fecha y el remitente del mensaje copiado al portapapeles.</string>
+
+    <!-- Llamadas -->
+    <string name="pref_category_calls">Llamadas</string>
+    <string name="pref_call_block">Bloqueo de llamadas por contacto</string>
+    <string name="pref_call_block_summary">Bloquea llamadas entrantes de contactos especificos.</string>
+
+    <!-- Proximidad -->
+    <string name="pref_category_system">Sistema</string>
+    <string name="pref_disable_proximity">Desactivar sensor de proximidad</string>
+    <string name="pref_disable_proximity_summary">Evita que la pantalla se apague al escuchar notas de voz.</string>
+</resources>
