@@ -9,7 +9,7 @@ import android.widget.Toast;
 
 /**
  * Actividad de configuracion de WaEnhancer Free.
- * Version minimalista sin dependencias de recursos XML ni Switches complejos.
+ * Version simple y estable que se abre desde el launcher.
  */
 public class SettingsActivity extends Activity {
 
@@ -24,7 +24,7 @@ public class SettingsActivity extends Activity {
 
         TextView title = new TextView(this);
         title.setText("WaEnhancer Free");
-        title.setTextSize(24);
+        title.setTextSize(26);
         title.setTextColor(0xFF00A884);
         title.setPadding(0, 0, 0, 16);
         layout.addView(title);
@@ -38,7 +38,7 @@ public class SettingsActivity extends Activity {
 
         TextView info = new TextView(this);
         info.setText("Todas las funciones estan activas por defecto.\nSin funciones de pago.\n\nConfigura el alcance en LSPosed Manager:");
-        info.setTextSize(16);
+        info.setTextSize(15);
         info.setTextColor(0xFF333333);
         info.setPadding(0, 0, 0, 24);
         layout.addView(info);
@@ -98,6 +98,9 @@ public class SettingsActivity extends Activity {
         layout.addView(btnInfo);
 
         setContentView(layout);
+
+        // Mostrar toast de bienvenida
+        Toast.makeText(this, "WaEnhancer Free - Abierto correctamente", Toast.LENGTH_LONG).show();
     }
 
     @Override
