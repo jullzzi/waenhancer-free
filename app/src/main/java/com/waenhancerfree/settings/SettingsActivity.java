@@ -2,8 +2,6 @@ package com.waenchancerfree.settings;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -12,10 +10,11 @@ import android.widget.Toast;
 
 /**
  * Actividad de configuracion de WaEnhancer Free.
- * Interfaz tipo lista de funciones (estilo waEnhancer), sin depender de recursos XML.
- * Se mantiene abierta para que puedas verla claramente.
+ * Se mantiene abierta con un hilo de fondo para que puedas verla claramente.
  */
 public class SettingsActivity extends Activity {
+
+    private boolean running = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,7 +62,7 @@ public class SettingsActivity extends Activity {
         info.setPadding(0, 0, 0, 16);
         layout.addView(info);
 
-        // Lista de funciones (estilo waEnhancer)
+        // Lista de funciones
         String[] funciones = {
             "Anti-borrado de mensajes y estados",
             "Control de recibos (ticks azules)",
@@ -90,7 +89,6 @@ public class SettingsActivity extends Activity {
         spacer2.setHeight(24);
         layout.addView(spacer2);
 
-        // Boton LSPosed
         Button btnLSPosed = new Button(this);
         btnLSPosed.setText("Como activar en LSPosed");
         btnLSPosed.setTextColor(0xFF00A884);
@@ -106,7 +104,6 @@ public class SettingsActivity extends Activity {
         });
         layout.addView(btnLSPosed);
 
-        // Boton informacion
         Button btnInfo = new Button(this);
         btnInfo.setText("Informacion");
         btnInfo.setPadding(16, 12, 16, 12);
@@ -123,12 +120,24 @@ public class SettingsActivity extends Activity {
         scroll.addView(layout);
         setContentView(scroll);
 
-        // Mantener la actividad abierta
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            // No hacer nada, solo mantener viva
-        }, 120000);
+        // Hilo que mantiene la actividad viva
+        new Thread(() -> {
+            while (running) {
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    break;
+                }
+            }
+        }).start();
 
         Toast.makeText(this, "WaEnhancer Free - Abierto correctamente", Toast.LENGTH_LONG).show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        running = false;
+        super.onDestroy();
     }
 
     @Override
