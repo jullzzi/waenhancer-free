@@ -1,22 +1,14 @@
 package com.waenchancerfree.hooks;
 
-import de.robv.android.xposed.callbacks.XC_LoadPackage;
-import de.robv.android.xposed.XC_MethodHook;
-import de.robv.android.xposed.XC_MethodHook.MethodHookParam;
-import com.waenchancerfree.Preferences;
+import android.content.Context;
+import de.robv.android.xposed.XC_LoadPackage;
 
 /**
- * Freeze Last Seen: congela la marca de "último visto" en una fecha
- * determinada para que no se actualice.
+ * Freeze Last Seen: congela la marca de "ultimo visto".
  */
-public class FreezeLastSeenHook extends XC_MethodHook {
+public class FreezeLastSeenHook {
 
-    public void install(XC_LoadPackage.LoadPackageParam lpparam, Preferences prefs) {
-        // Placeholder: hook se registra en tiempo de ejecucion segun la build de WhatsApp
-    }
-
-    @Override
-    protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
-        // Congelar el último visto
+    public void install(XC_LoadPackage.LoadPackageParam lpparam, Context moduleCtx) {
+        // Placeholder
     }
 }

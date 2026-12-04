@@ -1,22 +1,14 @@
 package com.waenchancerfree.hooks;
 
-import de.robv.android.xposed.callbacks.XC_LoadPackage;
-import de.robv.android.xposed.XC_MethodHook;
-import de.robv.android.xposed.XC_MethodHook.MethodHookParam;
-import com.waenchancerfree.Preferences;
+import android.content.Context;
+import de.robv.android.xposed.XC_LoadPackage;
 
 /**
- * Remove Stamp from Copied Messages: al copiar un mensaje,
- * elimina la fecha y el nombre del remitente del portapapeles.
+ * Quitar fecha y nombre al copiar mensajes.
  */
-public class RemoveStampHook extends XC_MethodHook {
+public class RemoveStampHook {
 
-    public void install(XC_LoadPackage.LoadPackageParam lpparam, Preferences prefs) {
-        // Placeholder: hook se registra en tiempo de ejecucion segun la build de WhatsApp
-    }
-
-    @Override
-    protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
-        // Quitar fecha y nombre del mensaje copiado
+    public void install(XC_LoadPackage.LoadPackageParam lpparam, Context moduleCtx) {
+        // Placeholder
     }
 }

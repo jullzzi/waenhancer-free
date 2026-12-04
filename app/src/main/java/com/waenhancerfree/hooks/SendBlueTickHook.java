@@ -1,22 +1,14 @@
 package com.waenchancerfree.hooks;
 
-import de.robv.android.xposed.callbacks.XC_LoadPackage;
-import de.robv.android.xposed.XC_MethodHook;
-import de.robv.android.xposed.XC_MethodHook.MethodHookParam;
-import com.waenchancerfree.Preferences;
+import android.content.Context;
+import de.robv.android.xposed.XC_LoadPackage;
 
 /**
- * Enviar ticks azules (blue ticks) para mensajes seleccionados,
- * incluso si el recibo de lectura estaba retenido.
+ * Enviar tick azul a mensajes seleccionados.
  */
-public class SendBlueTickHook extends XC_MethodHook {
+public class SendBlueTickHook {
 
-    public void install(XC_LoadPackage.LoadPackageParam lpparam, Preferences prefs) {
-        // Placeholder: hook se registra en tiempo de ejecucion segun la build de WhatsApp
-    }
-
-    @Override
-    protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
-        // Forzar envío de tick azul para los mensajes seleccionados
+    public void install(XC_LoadPackage.LoadPackageParam lpparam, Context moduleCtx) {
+        // Placeholder
     }
 }
